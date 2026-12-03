@@ -17,15 +17,13 @@ def read_input(file_path: str | Path) -> list[str]:
 def solve():
     input_file = Path(__file__).parent / "d2_input.txt"
     program = read_input(input_file)[0]
-    #program = "roygbvroygbvroygbv"
     pattern = "roygbv"
 
     # Part 2: Rearrange the program to maximise distance
     program_arr = list(program)
     pattern_rank = {char: idx for idx, char in enumerate("rvbgyo")}
-    program = "".join(sorted(program_arr, key=lambda p: [pattern_rank[c] for c in p]))
+    program = "".join(sorted(program_arr, key=lambda c: pattern_rank[c]))
     print(program)
-
 
     # Part 1: Find distance
     n = len(program)
